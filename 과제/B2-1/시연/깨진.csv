@@ -1,0 +1,4 @@
+date,type,category,amount,memo,tags
+2024-01-20,expense,food,8000,저녁,
+2024-13-01,expense,food,5000,날짜 틀림,
+2024-01-21,expense,food,-3,음수 금액,
