@@ -1,0 +1,10 @@
+{"name": "달리기", "minutes": 30, "memo": "공원"}
+
+{"name": "  스쿼트 ", "minutes": 15}
+{"name": "수영", "minutes": "45"}
+이 줄은 깨짐
+[1, 2]
+{"name": "", "minutes": 20}
+{"name": "요가", "minutes": 500}
+{"minutes": 10}
+{"name": "자전거", "minutes": 60}
