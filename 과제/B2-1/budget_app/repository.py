@@ -4,7 +4,7 @@ import os
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, IO, Iterable, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Generator, IO, Iterable, Iterator, List, Optional, Tuple
 
 from .errors import BudgetError, NotFoundError, StorageError
 from .models import Transaction
@@ -12,7 +12,7 @@ from .validators import parse_amount, parse_category_name, parse_month
 
 
 @contextmanager
-def atomic_writer(path: Path, encoding: str = "utf-8") -> Iterator[IO[str]]:
+def atomic_writer(path: Path, encoding: str = "utf-8") -> Generator[IO[str], None, None]:
     """임시 파일에 모두 쓴 뒤 교체한다. 중간에 실패하면 원본은 그대로 남는다."""
     target = path.resolve()
     temp = target.with_name(f".{target.name}.{uuid.uuid4().hex}.tmp")

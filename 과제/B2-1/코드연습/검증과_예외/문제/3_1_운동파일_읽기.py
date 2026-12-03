@@ -5,8 +5,16 @@ import json
 def read_workouts(path):
     # TODO: 한 줄씩 읽어 딕셔너리를 yield. 빈 줄 건너뛰기
     #       JSON이 아니거나 딕셔너리가 아니면 ValueError("N번째 줄: ...")
-    pass
-
+    with open (path, encoding="utf-8") as file:
+        for n, line in enumerate(file, start=1):
+            if line.strip()=="":
+                continue
+            elif line  isinstance(line,)
+            try:
+                data = json.loads(line)
+            except ValueError:
+                raise ValueError(f"{n}번째 줄 json형식이 아닙니다[원문:{line}]")
+            yield data
 
 if __name__ == "__main__":
     from pathlib import Path
