@@ -9,11 +9,16 @@ def read_workouts(path):
         for n, line in enumerate(file, start=1):
             if line.strip()=="":
                 continue
-            elif line  isinstance(line,)
+                
             try:
                 data = json.loads(line)
+                    
             except ValueError:
                 raise ValueError(f"{n}번째 줄 json형식이 아닙니다[원문:{line}]")
+            
+            if isinstance(data,dict)== False:
+                raise ValueError(f"{n}번째 줄 딕셔너리형식이 아닙니다[원문:{line}]")
+            
             yield data
 
 if __name__ == "__main__":
