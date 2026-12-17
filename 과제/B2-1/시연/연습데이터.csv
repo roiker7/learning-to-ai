@@ -1,0 +1,13 @@
+date,type,category,amount,memo,tags
+2026-01-05,expense,food,8000,김밥,혼밥
+2026-01-10,income,salary,3000000,1월 월급,
+2026-01-12,expense,transport,1500,버스,출근
+2026-01-16,expense,food,12000,회사 점심,회사;외식
+2026-01-20,expense,culture,15000,영화,주말
+2026-01-25,expense,food,32000,친구와 저녁,외식;주말
+2026-02-02,expense,transport,20000,택시,
+2026-02-08,expense,food,9000,회사 점심,회사
+2026-02-10,income,salary,3000000,2월 월급,
+2026-02-14,expense,culture,45000,뮤지컬,주말
+2026-02-18,expense,food,27000,가족 외식,외식
+2026-02-25,expense,transport,1500,버스,출근

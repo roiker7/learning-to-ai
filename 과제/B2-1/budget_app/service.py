@@ -54,6 +54,7 @@ class BudgetService:
         self.transactions.add(tx)
         return tx
 
+    @log_time
     def get(self, tx_id: str) -> Transaction:
         return self.transactions.get(tx_id)
 
@@ -76,6 +77,16 @@ class BudgetService:
         return newest_first(self._matching(condition), limit)
 
     # ---- 요약과 예산 ----
+    def totals(self) -> Tuple[int, int]:
+        """전체 기간의 (총수입, 총지출). 모든 거래를 한 번 읽는다."""
+        income = expense = 0
+        for tx in self.transactions.iter_all():
+            if tx.type == "income":
+                income += tx.amount
+            else:
+                expense += tx.amount
+        return income, expense
+
     @log_time
     def summary(self, month: str, top: int) -> Summary:
         income = count = 0

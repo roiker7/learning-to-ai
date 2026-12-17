@@ -48,16 +48,22 @@ class JsonlFile:
     def read(self) -> Iterator[Tuple[int, Dict[str, Any]]]:
         """(줄 번호, 객체)를 하나씩 내보낸다. 깨진 줄은 조용히 버리지 않는다."""
         with self.path.open("rb") as file:
-            for line_no, line in enumerate(file, start=1):
-                if not line.strip():
+            # 한 줄씩 읽어 (줄 번호, 딕셔너리)를 yield
+            # 빈 줄은 건너뛴다. JSON이 아니거나 딕셔너리가 아니면 raise self.corrupt(줄 번호, 이유)
+            for n, line in enumerate(file, start=1):
+                if line.strip()==b"":
                     continue
+
                 try:
-                    data = json.loads(line.decode("utf-8"))
-                except ValueError as error:
-                    raise self.corrupt(line_no, error) from error
+                    data = json.loads(line)
+                        
+                except ValueError:
+                    raise self.corrupt(n, "load실패")
+
                 if not isinstance(data, dict):
-                    raise self.corrupt(line_no, "JSON 객체가 아님")
-                yield line_no, data
+                    raise self.corrupt(n, "딕셔너리 형식이 아닙니다")
+                yield n, data
+                
 
     def rewrite(self, records: Iterable[Dict[str, Any]]) -> None:
         with atomic_writer(self.path) as file:

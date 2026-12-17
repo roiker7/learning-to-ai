@@ -75,6 +75,8 @@ def cmd_add(service: BudgetService, args: argparse.Namespace) -> int:
     values = {name: ask(prompts[name], parsers[name]) for name in FIELDS}
     tx = service.add(**values)
     print(f"저장했습니다. ID: {tx.id}")
+    income, expense = service.totals()
+    print(f"총수입: {income:,}원 | 총지출: {expense:,}원 | 잔액: {income - expense:,}원")
     return 0
 
 
